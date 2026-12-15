@@ -10,8 +10,8 @@ import java.util.List;
 
 @Getter
 public class Location extends ValueObject<Location> {
-    public static final int MIN_VALUE = 1;
-    public static final int MAX_VALUE = 10;
+    private static final int MIN_VALUE = 1;
+    private static final int MAX_VALUE = 10;
     private Integer coordinateX;
     private Integer coordinateY;
 
@@ -26,10 +26,10 @@ public class Location extends ValueObject<Location> {
 
     public static Result<Location, Error> create(Integer coordinateX, Integer coordinateY) {
         if (coordinateX == null || coordinateX < MIN_VALUE || coordinateX > MAX_VALUE) {
-            return Result.failure(GeneralErrors.valueIsInvalid("coordinate x", "must be positive integer between 1 and 10"));
+            return Result.failure(GeneralErrors.valueIsInvalid("coordinate x", "must be positive integer between " +  MIN_VALUE +  " and " + MAX_VALUE));
         }
         if (coordinateY == null || coordinateY < MIN_VALUE || coordinateY > MAX_VALUE) {
-            return Result.failure(GeneralErrors.valueIsInvalid("coordinate y", "must be positive integer between 1 and 10"));
+            return Result.failure(GeneralErrors.valueIsInvalid("coordinate y", "must be positive integer between " +  MIN_VALUE +  " and " + MAX_VALUE));
         }
 
         return Result.success(new Location(coordinateX, coordinateY));
