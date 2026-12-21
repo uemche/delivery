@@ -1,6 +1,7 @@
 package microarch.delivery.core.kernel;
 
 import libs.errs.Error;
+import libs.errs.GeneralErrors;
 import libs.errs.Result;
 import microarch.delivery.core.domain.model.kernel.Location;
 import org.junit.Test;
@@ -24,11 +25,11 @@ public class LocationTest {
 
     @ParameterizedTest
     @MethodSource("provideInvalidArguments")
-    public void shouldReturnErrorWithInvalidParams(Integer x, Integer y) {
+    public void shouldReturnErrorWithInvalidParams(Integer x, Integer y, String invalidFieldName, Integer invalidFieldValue) {
         Result<Location, Error> result = Location.create(x, y);
 
         assertThat(result.isSuccess()).isFalse();
-        assertThat(result.getError()).isNotNull();
+        assertThat(result.getError()).isEqualTo(GeneralErrors.valueIsInvalid(invalidFieldName, invalidFieldValue));
     }
 
     @Test
@@ -58,16 +59,16 @@ public class LocationTest {
 
         Result<Integer, Error> distanceResult = startLocation.calculateDistance(null);
         assertThat(distanceResult.isSuccess()).isFalse();
-        assertThat(distanceResult.getError()).isNotNull();
+        assertThat(distanceResult.getError()).isEqualTo(GeneralErrors.valueIsRequired("destination"));
     }
 
     private static Stream<Arguments> provideInvalidArguments() {
         return Stream.of(
-                Arguments.of(null, null),
-                Arguments.of(0, 0),
-                Arguments.of(11, 11),
-                Arguments.of(5, null),
-                Arguments.of(null, 5)
+                Arguments.of(null, null, "coordinate x", null),
+                Arguments.of(0, 0, "coordinate x", 0),
+                Arguments.of(11, 11, "coordinate x", 11),
+                Arguments.of(5, null, "coordinate y", null),
+                Arguments.of(null, 5, "coordinate x", null)
         );
     }
 
