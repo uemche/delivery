@@ -26,10 +26,10 @@ public class Location extends ValueObject<Location> {
 
     public static Result<Location, Error> create(Integer coordinateX, Integer coordinateY) {
         if (coordinateX == null || coordinateX < MIN_VALUE || coordinateX > MAX_VALUE) {
-            return Result.failure(GeneralErrors.valueIsInvalid("coordinate x", "must be positive integer between " +  MIN_VALUE +  " and " + MAX_VALUE));
+            return Result.failure(GeneralErrors.valueIsInvalid("coordinate x", coordinateX));
         }
         if (coordinateY == null || coordinateY < MIN_VALUE || coordinateY > MAX_VALUE) {
-            return Result.failure(GeneralErrors.valueIsInvalid("coordinate y", "must be positive integer between " +  MIN_VALUE +  " and " + MAX_VALUE));
+            return Result.failure(GeneralErrors.valueIsInvalid("coordinate y", coordinateY));
         }
 
         return Result.success(new Location(coordinateX, coordinateY));
