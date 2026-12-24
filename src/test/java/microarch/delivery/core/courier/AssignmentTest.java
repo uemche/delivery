@@ -41,7 +41,7 @@ public class AssignmentTest {
     @ParameterizedTest(name = "Missing {3}")
     @MethodSource("provideMissingRequiredArguments")
     public void shouldReturnErrorWhenRequiredArgumentIsMissing(UUID orderId, Volume volume,
-                                                              Location location, String missingField) {
+                                                               Location location, String missingField) {
         Result<Assignment, Error> result = Assignment.create(orderId, volume, location, AssignmentStatus.ASSIGNED);
 
         assertThat(result.isFailure()).isTrue();

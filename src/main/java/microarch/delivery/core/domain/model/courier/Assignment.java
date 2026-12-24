@@ -17,11 +17,11 @@ public class Assignment extends BaseEntity<UUID> {
     private Location location;
     private AssignmentStatus status;
 
-    private Assignment () {
+    private Assignment() {
         //JPA
     }
 
-    public Assignment(UUID orderId, Volume volume, Location location, AssignmentStatus status) {
+    private Assignment(UUID orderId, Volume volume, Location location, AssignmentStatus status) {
         super(UUID.randomUUID());
         this.orderId = orderId;
         this.volume = volume;
@@ -46,10 +46,14 @@ public class Assignment extends BaseEntity<UUID> {
     }
 
     public Result<Void, Error> complete(Location courierLocation) {
+        if (courierLocation == null) {
+            return Result.failure(GeneralErrors.valueIsRequired("courier location"));
+        }
         Result<Integer, Error> distanceResult = courierLocation.calculateDistance(location);
         if (distanceResult.isFailure() || distanceResult.isSuccess() && distanceResult.getValue() > 1) {
             return Result.failure(GeneralErrors.valueMustBeLessOrEqual("distance", distanceResult.getValue(), 1));
         }
+        status = AssignmentStatus.COMPLETED;
         return Result.success();
     }
 }

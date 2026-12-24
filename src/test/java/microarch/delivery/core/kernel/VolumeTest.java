@@ -38,4 +38,13 @@ public class VolumeTest {
         assertThat(volume).isEqualTo(Volume.create(BigDecimal.ONE).getValue());
         assertThat(volume).isNotEqualTo(Volume.create(BigDecimal.TEN).getValue());
     }
+
+    @Test
+    public void shouldTreatEqualLitersWithDifferentScalesAsEqual() {
+        Volume volumeA = Volume.create(new BigDecimal("1.0")).getValue();
+        Volume volumeB = Volume.create(new BigDecimal("1.00")).getValue();
+
+        assertThat(volumeA).isEqualTo(volumeB).hasSameHashCodeAs(volumeB);
+        assertThat(volumeA.compareTo(volumeB)).isZero();
+    }
 }

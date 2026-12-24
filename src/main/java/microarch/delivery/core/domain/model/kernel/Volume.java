@@ -25,7 +25,7 @@ public class Volume extends ValueObject<Volume> {
        if (liters.compareTo(BigDecimal.ZERO) <= 0) {
            return Result.failure(GeneralErrors.valueMustBeGreaterThan("liters", liters, BigDecimal.ZERO));
        }
-       return Result.success(new Volume(liters));
+        return Result.success(new Volume(liters.stripTrailingZeros()));
     }
 
     @Override
